@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3a2870">
+<title>Send for review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+  :root{ --ink:#1b1730; --soft:#5b5670; --card:#ffffff; --tint:#f2eefb; --line:#e4def4; --yellow:#ffcc0d; --purple:#4c3384; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  [hidden]{ display:none !important; }
+  html{ background:#3a2870; }
+  body{ min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));
+    font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.5; color:var(--ink); -webkit-font-smoothing:antialiased;
+    background:linear-gradient(160deg,#3a2870 0%,#4c3384 38%,#752959 76%,#983e34 100%) fixed; overflow-x:hidden; }
+  main{ width:100%; max-width:420px; position:relative; z-index:1; }
+
+  /* floating notes behind the card */
+  .sky{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .sky span{ position:absolute; color:#ffe27a; opacity:.5; animation:float 5s ease-in-out infinite; }
+  .sky span:nth-child(1){ left:8%; top:7%; font-size:34px; }
+  .sky span:nth-child(2){ right:9%; top:11%; font-size:26px; animation-delay:-1.6s; }
+  .sky span:nth-child(3){ left:12%; bottom:9%; font-size:24px; animation-delay:-3.1s; }
+  .sky span:nth-child(4){ right:12%; bottom:6%; font-size:36px; animation-delay:-2.2s; }
+  @keyframes float{ 0%,100%{ transform:translateY(0) rotate(-6deg); } 50%{ transform:translateY(-12px) rotate(7deg); } }
+
+  header{ text-align:center; color:#fff; margin-bottom:18px; }
+  .badge{ width:76px; height:76px; margin:0 auto 12px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+    background:var(--yellow); color:var(--ink); box-shadow:0 14px 34px rgba(10,4,30,.38); animation:pop .5s cubic-bezier(.2,1.5,.4,1) both; }
+  .badge svg{ width:38px; height:38px; }
+  @keyframes pop{ from{ transform:scale(.5); opacity:0; } to{ transform:scale(1); opacity:1; } }
+  h1{ font-size:1.6rem; line-height:1.15; font-weight:700; letter-spacing:-.01em; }
+  header p{ margin-top:6px; color:#efe8ff; font-size:.92rem; }
+
+  .card{ background:var(--card); border-radius:24px; padding:18px; box-shadow:0 22px 60px rgba(10,4,30,.4); animation:rise .45s ease-out both; }
+  @keyframes rise{ from{ transform:translateY(22px); opacity:0; } to{ transform:none; opacity:1; } }
+  .label{ font-size:.66rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--soft); margin-bottom:8px; }
+  .bubble{ position:relative; background:var(--tint); border:1px solid var(--line); border-radius:18px 18px 18px 5px; padding:13px 15px;
+    font-size:.92rem; overflow-wrap:anywhere; max-height:190px; overflow-y:auto; }
+  .bubble .lnk{ display:block; margin-top:8px; font-size:.74rem; color:var(--purple); font-weight:600; }
+
+  .btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:54px; margin-top:12px; padding:0 16px;
+    border:0; border-radius:16px; font:inherit; font-size:1rem; font-weight:700; text-decoration:none; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; transition:transform .12s ease; }
+  .btn:active{ transform:scale(.97); }
+  .btn svg{ width:22px; height:22px; flex:none; }
+  .main{ background:var(--yellow); color:var(--ink); margin-top:16px; box-shadow:0 8px 20px rgba(255,204,13,.4); }
+  .alt{ background:var(--tint); color:var(--purple); border:1px solid var(--line); font-weight:600; font-size:.92rem; min-height:48px; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  :focus-visible{ outline:3px solid var(--purple); outline-offset:3px; }
+  .said{ min-height:1.4em; margin-top:10px; text-align:center; font-size:.8rem; color:var(--soft); }
+  .hand{ width:100%; margin-top:8px; padding:10px; border:1px solid var(--line); border-radius:12px; font:inherit; font-size:16px; color:var(--ink); }
+  footer{ margin-top:16px; text-align:center; font-size:.78rem; color:#efe8ff; }
+  footer a{ color:#ffe27a; font-weight:600; }
+  @media (max-height:640px){ .badge{ width:56px; height:56px; border-radius:18px; margin-bottom:8px; } .badge svg{ width:28px; height:28px; } h1{ font-size:1.3rem; } }
+  @media (prefers-reduced-motion: reduce){ .sky span, .badge, .card{ animation:none; } .btn{ transition:none; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span>&#9834;</span><span>&#10022;</span><span>&#10022;</span><span>&#9835;</span></div>
+
+<main>
+  <header>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></div>
+    <h1 id="head">Almost sent!</h1>
+    <p id="sub">One more tap and your message is ready.</p>
+  </header>
+
+  <section class="card" id="ok" hidden>
+    <p class="label">Your message</p>
+    <div class="bubble"><span id="msg"></span><span class="lnk">&#128279; Clips Review Board link included</span></div>
+    <a class="btn main" id="go" href="#"></a>
+    <div class="two">
+      <a class="btn alt" id="other" href="#"></a>
+      <button class="btn alt" id="copy" type="button">Copy message</button>
+    </div>
+    <p class="said" id="said" role="status">Pick who it goes to, then press send.</p>
+  </section>
+
+  <section class="card" id="bad" hidden>
+    <p class="label">Nothing to send yet</p>
+    <div class="bubble">This page sends review links from the Clips Review Board. Open the board and tap the send button on a post.</div>
+    <a class="btn main" id="home" href="#" rel="noreferrer">Open the review board</a>
+  </section>
+
+  <footer id="foot" hidden>Finished? Close this tab or <a id="back" href="#" rel="noreferrer">open the review board</a>.</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var BOARD = "https://claude.ai/artifact/RoTVMFAqcoqVGDzYTP5ric";
+  var IC = {
+    sms:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.300 4.600 3.500 6.100L4.600 21l4.300-2.300c1 .2 2 .3 3.100.3 5.500 0 10-3.600 10-8s-4.500-8-10-8z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>'
+  };
+  var NAME = { sms:"Messages", mail:"Email" };
+  function $(id){ return document.getElementById(id); }
+
+  /* everything arrives after the # so the web host never receives it */
+  function read(){
+    var parts = location.hash.slice(1).split("&"), out = { app:parts.shift() || "", t:"", s:"" };
+    parts.forEach(function(p){
+      var i = p.indexOf("="); if (i < 0) return;
+      var k = p.slice(0, i); if (k !== "t" && k !== "s") return;
+      try { out[k] = decodeURIComponent(p.slice(i + 1)); } catch (e) { out[k] = ""; }
+    });
+    return out;
+  }
+
+  /* only a short message whose one and only link is this review board is accepted */
+  function check(d){
+    if (d.app !== "sms" && d.app !== "mail") return null;
+    if (!d.t || d.t.length > 600 || d.s.length > 200) return null;
+    var links = d.t.match(/[a-z][a-z0-9+.\-]*:\/\/\S+|www\.\S+/gi) || [];
+    if (links.length !== 1) return null;
+    var link = links[0];
+    if (link.indexOf(BOARD) !== 0 || !/^(#[A-Za-z0-9_\-]+)?$/.test(link.slice(BOARD.length))) return null;
+    if (/:\/\/|www\./i.test(d.s)) return null;
+    /* a phone also makes a bare address like example.com tappable, so none is allowed beside the board link */
+    var bare = /[a-z0-9\-]\.(com|net|org|io|co|ai|app|ly|me|info|biz|us|gg|xyz|link|site|online|shop|top|dev)(?![a-z0-9\-])/i;
+    if (bare.test(d.t.replace(link, " ")) || bare.test(d.s)) return null;
+    return { app:d.app, full:d.t, words:d.t.replace(link, "").trim(), link:link, subject:d.s || "Clips Review Board" };
+  }
+
+  function href(app, m){
+    return app === "sms" ? "sms:?&body=" + encodeURIComponent(m.full)
+      : "mailto:?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.full);
+  }
+  function dress(a, app, text){ a.innerHTML = IC[app]; var s = document.createElement("span"); s.textContent = text; a.appendChild(s); }
+
+  var current = null;
+  function paint(){
+    var m = current = check(read());
+    $("ok").hidden = !m; $("foot").hidden = !m; $("bad").hidden = !!m;
+    $("home").href = BOARD;
+    $("head").textContent = m ? "Almost sent!" : "Send for review";
+    $("sub").textContent = m ? "One more tap and your message is ready." : "Start from the review board.";
+    if (!m) return;
+    var other = m.app === "sms" ? "mail" : "sms";
+    $("msg").textContent = m.words;
+    $("go").href = href(m.app, m); dress($("go"), m.app, "Open " + NAME[m.app]);
+    $("other").href = href(other, m); dress($("other"), other, NAME[other]);
+    $("back").href = m.link;
+    $("said").textContent = "Pick who it goes to, then press send.";
+    var old = document.querySelector(".hand"); if (old) old.remove();
+  }
+
+  $("copy").addEventListener("click", function(){
+    if (!current) return;
+    function byHand(){
+      if (!document.querySelector(".hand")) {
+        var i = document.createElement("input"); i.className = "hand"; i.readOnly = true; i.value = current.full; i.setAttribute("aria-label", "Your message");
+        $("said").after(i); i.focus(); i.select();
+      }
+      $("said").textContent = "Press and hold the box below to copy.";
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { byHand(); return; }
+    navigator.clipboard.writeText(current.full).then(function(){ $("said").textContent = "Copied! Paste it anywhere."; }, byHand);
+  });
+
+  window.addEventListener("hashchange", paint);
+  paint();
+})();
+</script>
+</body>
+</html>
